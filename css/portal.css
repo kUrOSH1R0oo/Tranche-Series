@@ -1,0 +1,102 @@
+body.portal{font:400 15px/1.55 'Plus Jakarta Sans',sans-serif;background:#f1ece6;color:var(--ink)}
+h1,h2,h3,.top b{font-family:'Playfair Display',serif;color:var(--navy);line-height:1.2}
+h1{font-size:2rem;margin-bottom:1rem}h2{font-size:1.25rem;margin:2rem 0 .7rem}p{margin:.4rem 0}
+.top{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:.8rem 4vw;background:linear-gradient(90deg,#1e1e52,#4747a9);color:#eee9fb}
+.top b{color:#fff;margin-right:auto}.top a[aria-current],.top a:hover{color:var(--pink)}
+.wrap{max-width:70rem;margin:auto;padding:2rem 4vw}
+.admin{display:grid;grid-template-columns:14rem 1fr;min-height:100vh}
+.admin .top{flex-direction:column;align-items:stretch;background:var(--navy);border-right:4px solid var(--gold);padding:1.5rem}.admin .top b{margin:0 0 1rem}
+.auth{max-width:24rem;margin:8vh auto;padding:2rem;background:#fff;border-top:5px solid var(--pink);border-radius:4px}.auth.dir{border-color:var(--gold)}
+label{display:block;font-weight:600;margin:.7rem 0}input,select,textarea{display:block;width:100%;font:inherit;padding:.55rem;border:1px solid #aab;border-radius:4px;background:#fff;color:inherit}
+input[type=checkbox]{display:inline;width:auto;margin-right:.4rem}.err{color:#a5243d;font-size:.85rem}
+button,.btn{font:600 .9rem 'Plus Jakarta Sans',sans-serif;padding:.55rem 1.1rem;border:1px solid var(--navy);border-radius:2rem;background:var(--navy);color:#fff;cursor:pointer;display:inline-block}
+.alt{background:none;color:var(--navy)}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}.bar>input{flex:1;min-width:12rem;width:auto}.bar>select{width:auto}
+.kpi{display:flex;flex-wrap:wrap;gap:1rem 3rem;border-block:2px solid var(--gold);padding:1rem 0}.kpi b{display:block;font:700 1.8rem 'Playfair Display',serif}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1.8rem}.cat img,.hero-img{width:100%;height:12rem;object-fit:cover;border-radius:4px}.hero-img{height:18rem}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid #ddd;white-space:nowrap}th{cursor:pointer;background:#e8e5f4}
+.s{font-weight:700;color:#8a5a00}.s.Confirmed,.s.Paid{color:#1d6b46}.s.Cancelled,.s.Full,.s.Failed{color:#a5243d}
+dialog{margin:auto;border:0;border-top:5px solid var(--gold);padding:1.5rem;width:min(26rem,92vw);color:var(--ink)}dialog::backdrop{background:#202050aa}
+[hidden]{display:none!important}
+@media(max-width:700px){.admin{display:block}.admin .top{flex-direction:row}}
+@media print{.top,.bar,.noprint{display:none!important}body.portal{background:#fff}}
+
+/* Landing-page identity */
+body.portal{background:#eee8df url(../assets/img/home/clouds.webp) top/100% auto no-repeat}
+.top b img{display:inline;height:2rem;vertical-align:middle;margin-right:.5rem}
+.top b{text-transform:uppercase;letter-spacing:.03em}
+h1.star-title{font-weight:800;text-transform:uppercase;color:#4c5f88}
+.wrap button:not(.alt),.wrap .btn:not(.alt){background:var(--gold);border-color:var(--gold);color:var(--navy)}
+/* Auth gate: split-panel login/register (customer + director). */
+.gate{display:grid;grid-template-columns:1.05fr 1fr;max-width:62rem;margin:6vh auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1.4rem 3rem #2020502b,0 .4rem 1rem #2020501a;border:1px solid #fff9}
+.gate .auth{margin:0;border:0;max-width:none;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:3rem 2.6rem}
+.eyebrow{font:700 .7rem/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8b87bd;margin:0 0 .7rem}
+.auth h1{font-size:2.05rem;margin:0 0 .45rem}
+.lead{color:#5e5b86;font-size:.92rem;margin:0 0 1.5rem}
+label.fld{display:block;margin:0 0 1.05rem}
+label.fld .lbl{display:block;font:600 .8rem 'Plus Jakarta Sans',sans-serif;color:#43417a;margin-bottom:.35rem}
+.ctl{position:relative;display:block}
+.ctl input{padding:.68rem .9rem;border:1.5px solid #d9d6ee;border-radius:10px;background:#fbfaff;transition:border-color .15s,box-shadow .15s}
+.ctl input:focus{outline:none;border-color:#d99f33;box-shadow:0 0 0 .25rem #e4b45a30;background:#fff}
+.ctl button.peek{position:absolute;top:50%;right:.4rem;transform:translateY(-50%);background:none;border:0;color:#7d7aae;font:600 .78rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;padding:.35rem .55rem}
+.ctl button.peek:hover{color:#43417a}
+.ctl input[type="password"]{padding-right:3.6rem}
+label.fld .err{display:block;min-height:1rem;font-size:.8rem;margin-top:.3rem}
+.row-between{display:flex;justify-content:space-between;align-items:center;margin:.2rem 0 1.3rem}
+.chk{display:flex;align-items:center;gap:.45rem;font:500 .85rem 'Plus Jakarta Sans',sans-serif;color:#43417a;margin:0}
+.chk input{width:auto;display:inline;margin:0;accent-color:#d99f33}
+.auth button.linklike{background:none;border:0;padding:0;color:#5c54b8;font:600 .85rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.auth button.linklike:hover{color:#202050;text-decoration:underline}
+.auth button.cta{display:block;width:100%;padding:.85rem 1rem;border:0;border-radius:12px;background:linear-gradient(90deg,#eec26a,#dca03a);color:#202050;font:700 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 .6rem 1.4rem #e4b45a3d;transition:filter .15s,transform .15s}
+.auth button.cta:hover{filter:brightness(1.07)}
+.auth button.cta:active{transform:translateY(1px)}
+.auth button.cta:disabled{opacity:.65;cursor:wait;transform:none}
+.switch{margin-top:1.4rem;color:#5e5b86;font-size:.9rem}
+.switch a{color:#5c54b8;font-weight:600;text-decoration:underline;text-decoration-color:#c9c3f2;text-underline-offset:3px}
+.fineprint{margin-top:1.2rem;font-size:.72rem;line-height:1.55;color:#9a97c0}
+.gate-art{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem 2.1rem 2rem;color:#fff;text-align:center;background:linear-gradient(198deg,#2b2b6ea6,#202050d9 68%),url(../assets/img/home/hero-bg.webp) center/cover}
+.gate-tag{margin:0 0 1.3rem;font:italic 400 1.9rem/1.3 'Playfair Display',serif;text-shadow:0 2px 8px #141446aa}
+.gate-tag em{color:#fdf1b8}
+.gate-art>img{width:auto;max-height:13.5rem;margin:0 auto 1.5rem;filter:drop-shadow(0 0 1.5rem #ffffffad)}
+.gate-points{display:grid;gap:.5rem;margin:0;text-align:left;font:500 .82rem/1.45 'Plus Jakarta Sans',sans-serif;color:#efeaff}
+.gate-points li{display:flex;gap:.6rem;align-items:baseline}
+.gate-points li::before{content:"✓";flex:0 0 auto;color:#fdf1b8;font-weight:700}
+.gate.dir{display:block;max-width:none;border-radius:0;border:0;box-shadow:none;background:linear-gradient(#202050e6,#202050b3),url(../assets/img/home/map.webp) center/cover;padding:8vh 1rem;min-height:100vh}
+.gate.dir .auth{margin:auto;max-width:27rem;padding:2.6rem 2.4rem;border-radius:16px;border-top:4px solid var(--gold);box-shadow:0 1.4rem 3rem #10103266}
+body:has(.gate.dir) .wrap{max-width:none;padding:0}
+.cat{grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem}
+.card{position:relative;display:flex;align-items:flex-end;min-height:25rem;overflow:hidden;color:#fff;border:1px solid #fff8;box-shadow:0 .4rem 1rem #20205040}
+.cat .card .photo{position:absolute;inset:0;width:100%;height:100%;border-radius:0;transition:transform .5s}
+.card:hover .photo{transform:scale(1.05)}
+.card div{position:relative;width:100%;padding:4rem 1.2rem 1rem;text-align:center;background:linear-gradient(transparent,#202050e6 35%)}
+.card h2{color:#fff;margin:.3rem 0;text-transform:uppercase}
+.crest{height:3.5rem;margin:auto}
+.banner{text-align:center;color:#fff;padding:7rem 1rem 2.5rem;background:center/cover}
+.banner h1{color:#fff;font-size:clamp(2rem,6vw,4rem);text-transform:uppercase;margin:.5rem}
+.stops{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.stops li{background:#ebf0facc;align-self:start}.stops img{width:100%;height:13rem;object-fit:cover}.stops h3{padding:.8rem;font-size:1.05rem}
+@media(max-width:700px){.gate{grid-template-columns:1fr;margin:2.5vh auto 4vh}.gate-art{padding:1.7rem 1.4rem 1.5rem}.gate-art>img{display:none}.gate-tag{font-size:1.35rem;margin-bottom:.9rem}.gate .auth{padding:2rem 1.5rem}}
+
+/* Finish: working screens */
+.wrap{min-height:80vh}
+.kpi{border:0;padding:1.4rem 1.8rem;background:linear-gradient(90deg,#1e1e52,#4747a9);color:#eee9fb;justify-content:space-between}
+.kpi b{color:#fdf1b8}
+h2{margin-top:2.2rem}
+.scroll{box-shadow:0 .4rem 1rem #20205022;border-top:3px solid var(--navy)}
+tbody tr:hover{background:#f6f3ff}
+td .btn,td button{padding:.3rem .8rem;margin-right:.3rem}
+.trip{display:block;padding-top:5rem}.trip h3{color:#fff;font-size:1.8rem}
+.admin .top a{padding:.45rem .7rem;border-left:3px solid transparent}
+.admin .top a[aria-current]{border-color:var(--gold);background:#ffffff14}
+.admin .wrap{max-width:none;min-width:0;margin:0}
+button:hover,.btn:hover{filter:brightness(1.1)}
+@media(max-width:700px){.top{gap:.6rem}.top b{width:100%}.admin .top{flex-wrap:wrap}.kpi{justify-content:flex-start}}
+.cat .card .crest{width:auto;height:3.5rem;display:block;margin:auto}
+.admin th,.admin td{padding:.5rem .45rem;font-size:.85rem}
+@media(min-width:701px){.admin{grid-template-columns:11rem 1fr}.admin .wrap{padding:1.5rem}}
+
+/* Loading / error / demo-payment states (no design change). */
+.state{padding:1.5rem;color:var(--ink,#333);font-style:italic}
+.state.err{color:#a5243d;font-style:normal}
+.demo-pay{background:#fff8e1;border:1px solid #e0c56a;padding:.6rem .8rem;border-radius:4px}
+button[disabled]{opacity:.6;cursor:wait}

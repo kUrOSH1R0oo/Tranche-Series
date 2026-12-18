@@ -1,0 +1,37 @@
+services:
+  web:
+    build: .
+    image: seven-winds-tours
+    container_name: seven-winds
+    ports:
+      - "8080:8080"          # host 8080 -> container 8080
+    environment:
+      # REQUIRED in production: generate once with
+      #   python -c "import secrets; print(secrets.token_hex(32))"
+      # Sessions are invalidated if this changes between restarts.
+      SW_SECRET_KEY: ${SW_SECRET_KEY:-change-me-32-random-hex-chars}
+      # Director bootstrap (used on first start; create-director updates an
+      # existing account if the email already exists).
+      SW_DIRECTOR_NAME: ${SW_DIRECTOR_NAME:-Site Director}
+      SW_DIRECTOR_EMAIL: ${SW_DIRECTOR_EMAIL:-director@sevenwinds.local}
+      SW_DIRECTOR_PHONE: ${SW_DIRECTOR_PHONE:-+639180000001}
+      SW_DIRECTOR_PASSWORD: ${SW_DIRECTOR_PASSWORD:-}
+      # Optional tuning.
+      WEB_WORKERS: ${WEB_WORKERS:-2}
+      WEB_THREADS: ${WEB_THREADS:-4}
+      # Set SW_COOKIE_SECURE=1 when serving behind an HTTPS reverse proxy.
+      # SW_COOKIE_SECURE: "1"
+    volumes:
+      # SQLite database survives container rebuilds and restarts.
+      - sw_tours_data:/app/instance
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/packages', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  sw_tours_data:
