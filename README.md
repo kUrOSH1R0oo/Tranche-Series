@@ -60,11 +60,11 @@ cp .env.example .env
 #   python3 -c "import secrets; print(secrets.token_hex(32))"
 
 # 3. Create the database schema and seed it with demo data.
-python -m sw_tours.manage seed --reset
+python3 -m sw_tours.manage seed --reset
 #    -> prints the demo customer login (traveler@example.com / traveler123)
 
 # 4. Create the Director account (prompts for a password; nothing is hardcoded).
-python -m sw_tours.manage create-director --name "Your Name" --email you@sevenwinds.test --phone +639180000001
+python3 -m sw_tours.manage create-director --name "Your Name" --email you@sevenwinds.test --phone +639180000001
 ```
 
 ### Windows (PowerShell)
