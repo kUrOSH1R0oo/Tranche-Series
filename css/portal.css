@@ -209,11 +209,10 @@ body.portal th[aria-sort]{color:var(--blue)}
 body.portal th[aria-sort="ascending"]::after{content:"↑";margin-left:.3rem;color:var(--blue)}
 body.portal th[aria-sort="descending"]::after{content:"↓";margin-left:.3rem;color:var(--blue)}
 body.portal td{padding:.72rem .95rem;border-bottom:1px solid var(--rule-2);vertical-align:middle}
-body.portal tbody tr:last-child td{border-bottom:0}
 body.portal tbody tr:hover td{background:#f6f3ff}
 body.portal td.num,body.portal td.num-cell{font-variant-numeric:tabular-nums;white-space:nowrap}
 body.portal td.act{white-space:nowrap;text-align:right}
-body.portal .row-actions{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:.4rem}
+body.portal .row-actions{display:inline-flex;flex-wrap:nowrap;justify-content:flex-end;gap:.4rem}
 body.portal th:last-child,body.portal td:last-child{width:1%;white-space:nowrap}  /* the actions column hugs its buttons instead of absorbing a third of the table */
 body.portal td.act{text-align:right}
 body.portal td .link{display:inline-flex;align-items:center;min-height:2rem;white-space:nowrap}
@@ -626,14 +625,11 @@ body.portal td.act>.btn+.btn,body.portal td.act>.noprint>.btn+.btn{margin-left:.
 body.portal .gate-card{position:relative;box-shadow:var(--sh-3),0 0 0 .4rem rgba(255,255,255,.12)}
 body.portal .gate-card::before{content:"";position:absolute;inset:.45rem;border:1px solid rgba(228,180,90,.35);border-radius:calc(var(--r-l) - .3rem);pointer-events:none}
 
-<<<<<<< HEAD
 /* Invoice: center the Quantity column under its label */
 @media (min-width:721px){
   body.portal .invoice table th:nth-child(2),
   body.portal .invoice table td:nth-child(2){text-align:center}
 }
-=======
 /* Booking form: restore space above the total */
 body.portal .form-card .total-line{margin:1.6rem 0 0}
 body.portal .pax-set:last-of-type{margin-bottom:0}
->>>>>>> 54559fb1ec6ba2df29c42bf156d41180ce6aae7f
