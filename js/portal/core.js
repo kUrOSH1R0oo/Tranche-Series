@@ -121,7 +121,7 @@ const noMatch = text => `<p class="no-match" data-filter-empty hidden>${text}</p
 // so the extra .ctl wrapper around the input stays transparent to them.
 const fields = list => list.map(([n, l, t = 'text', v = '', ph = '', hint = '']) => {
   const ac = { email: 'email', tel: 'tel', name: 'name' }[n] || '';
-  return `<label class="fld"><span class="lbl">${l}${hint ? `<span class="lbl-hint">${e(hint)}</span>` : ''}</span><span class="ctl"><input name="${n}" type="${t}" value="${e(v)}" placeholder="${e(ph)}" ${ac ? `autocomplete="${ac}"` : ''} required ${t === 'password' ? 'minlength="8" autocomplete="new-password"' : ''} ${t === 'number' ? 'min="0"' : ''} ${t === 'tel' ? 'pattern="^\\+639\\d{9}$"' : ''}>${t === 'password' ? '<button type="button" class="peek" data-peek>Show</button>' : ''}</span><span class="err"></span></label>`;
+  return `<label class="fld"><span class="lbl">${l}${hint ? `<span class="lbl-hint">${e(hint)}</span>` : ''}</span><span class="ctl"><input name="${n}" type="${t}" value="${e(v)}" placeholder="${e(ph)}" ${ac ? `autocomplete="${ac}"` : ''} required ${t === 'password' ? 'minlength="8" autocomplete="new-password"' : ''} ${t === 'number' ? 'min="0"' : ''} ${t === 'tel' ? 'pattern="^\\+639\\d{9}$"' : ''}>${t === 'password' ? '<button type="button" class="peek" data-peek aria-label="Show password" aria-pressed="false"><img src="assets/icons/show-pw.svg" alt=""></button>' : ''}</span><span class="err"></span></label>`;
 }).join('');
 // Password show/hide is delegated, so views and modals never re-wire it.
 document.addEventListener('click', ev => {
@@ -130,7 +130,9 @@ document.addEventListener('click', ev => {
   const inp = pk.closest('.ctl').querySelector('input');
   const show = inp.type === 'password';
   inp.type = show ? 'text' : 'password';
-  pk.textContent = show ? 'Hide' : 'Show';
+  pk.setAttribute('aria-pressed', String(show));
+  pk.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  pk.querySelector('img').src = `assets/icons/${show ? 'hide' : 'show'}-pw.svg`;
 });
 function valid(form) {
   let ok = true;

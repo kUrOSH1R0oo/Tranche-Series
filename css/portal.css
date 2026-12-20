@@ -131,8 +131,10 @@ body.portal [aria-invalid=true]{border-color:#b42318!important;box-shadow:0 0 0 
 body.portal select{appearance:none;-webkit-appearance:none;padding-right:2.3rem;cursor:pointer;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23202050' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .8rem center/.85rem auto}
 body.portal select option{background:#fff;color:var(--navy)}
 body.portal input[type=password]{padding-right:3.7rem}
-body.portal .peek{position:absolute;top:0;right:0;bottom:0;min-width:3.3rem;padding:0 .7rem;border:0;border-radius:0 var(--r-s) var(--r-s) 0;background:none;color:var(--blue);font:700 max(12px,.78rem) var(--sans);cursor:pointer}
-body.portal .peek:hover{text-decoration:underline}
+body.portal .peek{position:absolute;top:0;right:0;bottom:0;display:grid;place-items:center;width:3rem;padding:0;border:0;border-radius:0 var(--r-s) var(--r-s) 0;background:none;cursor:pointer;opacity:.7;transition:opacity .15s}
+body.portal .peek:hover,body.portal .peek:focus-visible{opacity:1}
+body.portal .peek:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+body.portal .peek img{width:1.25rem;height:1.25rem;pointer-events:none}
 body.portal .err{display:block;min-height:1.05rem;margin-top:.3rem;font-size:max(12px,.8rem);line-height:1.3;color:var(--bad)}
 body.portal .err:empty{display:none}  /* no blank line under every valid field */
 body.portal .fld-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
@@ -222,27 +224,32 @@ body.portal .gate{position:relative;isolation:isolate;overflow:hidden;display:fl
   background:linear-gradient(90deg,rgba(27,46,88,.88) 0%,rgba(27,46,88,.68) 34%,rgba(27,46,88,.34) 62%,rgba(27,46,88,.12) 100%),linear-gradient(rgba(54,54,130,.38),rgba(60,60,140,.22)),url(../assets/img/home/hero-bg.webp) center/cover no-repeat}
 body.portal .gate::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(214,200,225,.3) 45%,rgba(240,225,200,.5))}
 body.portal .gate-inner{position:relative;z-index:1;width:100%;max-width:82rem;margin:0 auto;padding:clamp(2rem,5vw,3.6rem) clamp(1rem,4vw,3rem)}
-body.portal .gate-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"copy card" "nations card";gap:1.8rem clamp(1.5rem,4vw,4.5rem);align-items:start}
-body.portal .gate-copy{grid-area:copy}
+body.portal .gate-grid{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(min(24rem,100%),30.5rem);grid-template-areas:"copy card" "band band";gap:2rem clamp(1.5rem,4vw,4.5rem);align-items:center;justify-content:center}
+body.portal .gate-copy{grid-area:copy;min-width:0}
+body.portal .gate-copy .eyebrow{display:flex;align-items:center;gap:.9rem}
+body.portal .gate-copy .eyebrow::before{content:"";flex:none;width:2.5rem;height:1px;background:var(--gold)}
 body.portal .eyebrow{display:block;margin:0 0 .9rem;font:600 clamp(12px,.5rem + .5vw,1rem)/1.4 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold-2);text-shadow:0 1px 4px rgba(20,20,70,.6)}
 body.portal .gate-title{margin:0 0 .9rem;font:600 clamp(2.1rem,1.1rem + 3.6vw,3.7rem)/1.07 var(--serif);color:#fff;text-shadow:0 .12rem .6rem rgba(20,20,70,.55)}
 body.portal .gate-title em{font-style:italic;color:var(--gold-2);white-space:nowrap}
 body.portal .gate-lead{max-width:30rem;font:400 clamp(.95rem,.85rem + .3vw,1.08rem)/1.6 var(--sans);color:#f4f2fc;text-shadow:0 1px 3px rgba(20,20,70,.5)}
-body.portal .gate-facts{display:grid;gap:.7rem;margin:1.6rem 0 0}
-body.portal .gate-facts li{display:flex;align-items:flex-start;gap:.75rem;font:500 .93rem/1.4 var(--sans);color:#f4f2fc;text-shadow:0 1px 3px rgba(20,20,70,.5)}
-body.portal .gate-facts img{flex:none;width:1.15rem;height:1.5rem;margin-top:-.1rem;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
-body.portal .gate-nations{grid-area:nations;align-self:end;margin-top:.6rem;padding:.95rem 1.2rem 1rem;border:1px solid rgba(255,255,255,.22);border-radius:var(--r-m);background:linear-gradient(90deg,rgba(27,46,88,.8),rgba(27,46,88,.44))}
-body.portal .gate-nations>p{margin:0 0 .7rem;font:600 clamp(12px,.72rem,13px)/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--lav-3)}
-body.portal .crest-row{display:flex;flex-wrap:wrap;gap:.55rem 1rem}
-body.portal .crest-row a{display:inline-flex;flex-direction:column;align-items:center;gap:.35rem;min-width:3.4rem;font:600 clamp(12px,.8rem,13px)/1.2 var(--sans);color:#f4f2fc;text-align:center;text-shadow:0 1px 3px rgba(20,20,70,.6)}
-body.portal .crest-row .crest{width:2.5rem;height:2.5rem;transition:border-color .2s,transform .2s}
+body.portal .gate-band{grid-area:band;display:grid;gap:2.4rem;margin-top:.4rem}
+body.portal .gate-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0}
+body.portal .gate-facts li{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:.3rem 1.4rem;font:500 .95rem/1.4 var(--sans);color:#f4f2fc;text-shadow:0 1px 3px rgba(20,20,70,.5)}
+body.portal .gate-facts li+li{border-left:1px solid rgba(255,255,255,.28)}
+body.portal .gate-facts img{flex:none;width:2.4rem;height:2.4rem;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+body.portal .gate-nations{position:relative;padding:1.9rem clamp(1rem,3vw,2.4rem) 1.1rem;border:1px solid rgba(228,180,90,.5);border-radius:1.6rem;background:linear-gradient(90deg,rgba(27,46,88,.82),rgba(27,46,88,.55))}
+body.portal .gate-nations>p{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.8rem;margin:0;padding:.45rem 1.6rem;border:1px solid rgba(228,180,90,.6);border-radius:2rem;background:#2a2f78;font:600 clamp(12px,.82rem,14px)/1.3 var(--serif);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--gold-2)}
+body.portal .gate-nations>p::before,body.portal .gate-nations>p::after{content:"";flex:none;width:.45rem;height:.45rem;background:var(--gold);transform:rotate(45deg)}
+body.portal .crest-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 1rem}
+body.portal .crest-row a{display:inline-flex;flex-direction:column;align-items:center;gap:.4rem;min-width:3.6rem;font:600 clamp(12px,.8rem,13px)/1.2 var(--sans);color:#f4f2fc;text-align:center;text-shadow:0 1px 3px rgba(20,20,70,.6)}
+body.portal .crest-row .crest{width:3.1rem;height:3.1rem;box-shadow:0 0 0 .18rem rgba(255,255,255,.22),0 0 1.1rem -.1rem var(--c);transition:border-color .2s,transform .2s}
 body.portal .crest-row a:hover .crest{border-color:var(--gold);transform:translateY(-.1rem)}
 body.portal .gate-card{grid-area:card;width:100%;max-width:30.5rem;justify-self:end;padding:clamp(1.5rem,3vw,2.5rem) clamp(1.3rem,2.6vw,2.3rem);border:1px solid rgba(255,255,255,.8);border-top:.25rem solid var(--gold);border-radius:var(--r-l);background:#fff;box-shadow:var(--sh-3);color:var(--t-1)}
 body.portal .gate-card .kicker{margin-bottom:.45rem}
 body.portal .gate-card .star-title{font-size:clamp(1.45rem,1.15rem + 1.1vw,1.85rem)}
 body.portal .gate-sub{margin:.55rem 0 1.5rem;font-size:.92rem;line-height:1.5;color:var(--t-2)}
 body.portal .switch{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid var(--rule-2);font-size:.9rem;color:var(--t-2);text-align:center}
-body.portal .fineprint{margin:1rem 0 0;font-size:max(12px,.76rem);line-height:1.5;color:var(--t-3)}
+body.portal .fineprint{margin:1rem 0 0;font-size:max(12px,.76rem);line-height:1.5;color:var(--t-3);font-style:italic}
 /* Staff (director) variant: one focused card, no marketing copy. */
 body.portal .gate.staff{justify-content:center;min-height:clamp(34rem,calc(100vh - var(--nav-h) - 9rem),48rem)}
 body.portal .gate.staff .gate-grid{grid-template-columns:minmax(0,33rem);grid-template-areas:"head" "card";justify-content:center;gap:1.1rem}
@@ -497,7 +504,10 @@ body.portal dialog .s.pay:is(.Cancelled,.Full,.Failed){background:var(--bad-bg);
 @media (max-width:900px){
   body.portal .tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   body.portal .gate{min-height:0}
-  body.portal .gate-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "card" "nations";gap:1.7rem}
+  body.portal .gate-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "card" "band";gap:1.7rem}
+  body.portal .gate-facts{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  body.portal .gate-facts li{justify-content:flex-start;padding:0}
+  body.portal .gate-facts li+li{border-left:0}
   body.portal .gate-copy{max-width:40rem}
   body.portal .gate-card{justify-self:center;max-width:34rem}
   body.portal .gate.staff{min-height:0}
@@ -558,7 +568,7 @@ body.portal dialog .s.pay:is(.Cancelled,.Full,.Failed){background:var(--bad-bg);
   body.portal .queue-card .b-thumb{width:3.6rem}
 }
 @media (max-width:620px){
-  body.portal .gate-facts{display:none}
+  body.portal .gate-band{display:none}
   body.portal .pkg-card{flex-basis:calc(50% - .55rem)}
   body.portal .pkg-body{padding:.95rem 1rem 1.05rem}
   body.portal .pkg-body h2{font-size:1.15rem}
@@ -600,3 +610,18 @@ body.portal dialog .s.pay:is(.Cancelled,.Full,.Failed){background:var(--bad-bg);
   body.portal .wrap{max-width:none;padding:0}
   body.portal .invoice{max-width:none;padding:0;border:0;border-radius:0;box-shadow:none}
 }
+
+/* ---------- UI polish ---------- */
+/* Dashboard tiles: ".tile span" was overriding the circle's display:grid and margin, pushing the icon up */
+body.portal .tile .tile-ic{display:grid;place-items:center;margin:0}
+
+/* Package cards: the nation crest was being stretched by ".pkg-media img"; make it a small upper-left badge */
+body.portal .pkg-media .crest{top:.75rem;left:.75rem;right:auto;bottom:auto;width:2.3rem;height:2.3rem;padding:.4rem;object-fit:contain}
+body.portal .pkg-card:hover .pkg-media .crest{transform:none}
+
+/* Passengers: space between Edit and Remove (customer, director, invoice) */
+body.portal td.act>.btn+.btn,body.portal td.act>.noprint>.btn+.btn{margin-left:.6rem}
+
+/* Login card: inner gold hairline */
+body.portal .gate-card{position:relative;box-shadow:var(--sh-3),0 0 0 .4rem rgba(255,255,255,.12)}
+body.portal .gate-card::before{content:"";position:absolute;inset:.45rem;border:1px solid rgba(228,180,90,.35);border-radius:calc(var(--r-l) - .3rem);pointer-events:none}

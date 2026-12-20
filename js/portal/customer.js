@@ -32,14 +32,16 @@ const statusCard = (title, text, href, label) => `<div class="wrap"><div class="
 // Sign-in / registration: the landing's hero artwork and its nation crests around one white form card.
 const gate = (heading, body) => `<div class="gate"><div class="gate-inner"><div class="gate-grid">
   <div class="gate-copy"><p class="eyebrow">Teyvat Travel Services</p><h1 class="gate-title">Your gateway to <em>the seven nations</em></h1>
-    <p class="gate-lead">Seven unique islands. Seven unforgettable journeys. Sign in to keep every booking, passenger record and invoice in one place.</p>
-    <ul class="gate-facts">
-      <li><img src="assets/icons/calendar-gold.png" alt="">Your slots are held the moment you book.</li>
-      <li><img src="assets/icons/coins-gold.png" alt="">Pay within 3 days — GCash, card or bank transfer.</li>
-      <li><img src="assets/icons/sparkle-gold.png" alt="">Cancel for free any time before payment.</li>
-    </ul></div>
+    <p class="gate-lead">Seven unique islands. Seven unforgettable journeys. Sign in to keep every booking, passenger record and invoice in one place.</p></div>
   <section class="gate-card" aria-labelledby="gate-h"><p class="kicker">Seven Winds · Travel &amp; Tours</p><h2 class="star-title" id="gate-h"><img src="assets/icons/star-blue.png" alt="">${heading}</h2>${body}</section>
-  <div class="gate-nations"><p>The seven nations</p><div class="crest-row">${NATIONS.map(([n, f]) => `<a href="nations/${f}.html"><img class="crest ${f}" src="assets/icons/${f}.png" alt="">${n}</a>`).join('')}</div></div>
+  <div class="gate-band">
+    <ul class="gate-facts">
+      <li><img src="assets/icons/calendar-gold.png" alt=""><span>Your slots are held the moment you book.</span></li>
+      <li><img src="assets/icons/coins-gold.png" alt=""><span>Pay within 3 days — GCash, card or bank transfer.</span></li>
+      <li><img src="assets/icons/sparkle-gold.png" alt=""><span>Cancel for free any time before payment.</span></li>
+    </ul>
+    <div class="gate-nations"><p>The seven nations</p><div class="crest-row">${NATIONS.map(([n, f]) => `<a href="nations/${f}.html"><img class="crest ${f}" src="assets/icons/${f}.png" alt="">${n}</a>`).join('')}</div></div>
+  </div>
 </div></div></div>`;
 
 // One row of the bookings table (also used on the director side with its own columns).
