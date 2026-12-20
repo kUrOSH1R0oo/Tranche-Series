@@ -111,6 +111,18 @@ function getFieldError(field, value) {
   return "";
 }
 
+// Checks a single field as the person focuses it, types in it or picks a value.
+// The error shows as soon as the value is invalid and is cleared as soon as it
+// becomes valid. Clicking into an empty required field shows "This field is
+// required." right away; typing then swaps it for the specific message.
+function validateFieldLive(field) {
+  showError(field, getFieldError(field, field.value.trim()));
+}
+
+// Set while the code (not the person) moves focus into a field, such as when the
+// booking popup opens, so that the field doesn't show an error before it is used.
+let suppressFocusValidation = false;
+
 function validateForm(form) {
   const fieldNames = ["full_name", "email", "phone", "nation", "travel_date", "num_travelers", "message"];
   const values = {};
@@ -460,15 +472,17 @@ function attachInquiryForms() {
       if (fields[j].name === "num_travelers") {
         allowDigitsOnly(fields[j]);
       }
+      fields[j].addEventListener("focus", function (event) {
+        if (!suppressFocusValidation) {
+          validateFieldLive(event.currentTarget);
+        }
+      });
       fields[j].addEventListener("input", function (event) {
         const field = event.currentTarget;
         if (field.name === "phone") {
           normalizePhilippinePhoneField(field);
         }
-        const errorMessage = document.getElementById(field.id + "-error");
-        if (errorMessage && !errorMessage.hidden) {
-          showError(field, getFieldError(field, field.value.trim()));
-        }
+        validateFieldLive(field);
         clearFormStatus(form);
         if (field.name === "num_travelers" && form.hasAttribute("data-booking-form")) {
           updateEstimatedTotal(form);
@@ -478,6 +492,7 @@ function attachInquiryForms() {
         if (event.currentTarget.name === "phone") {
           normalizePhilippinePhoneField(event.currentTarget);
         }
+        validateFieldLive(event.currentTarget);
         clearFormStatus(form);
         if (form.hasAttribute("data-booking-form") &&
             (event.currentTarget.name === "num_travelers" || event.currentTarget.name === "nation")) {
@@ -589,7 +604,9 @@ function openModal(modal, trigger) {
 
   const firstField = modal.querySelector("input, select, textarea");
   if (firstField) {
+    suppressFocusValidation = true;
     firstField.focus();
+    suppressFocusValidation = false;
   }
 }
 
