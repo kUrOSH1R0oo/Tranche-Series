@@ -1,7 +1,7 @@
 // Director portal views. Routes are hash-based: #login, #dashboard, #bookings,
 // #packages, #departures, #passengers, #invoice/<id>.  Backed by the /api endpoints.
 const actions = {
-  async logout() { await api('POST', '/api/logout', {}); me = null; location.hash = 'login'; },
+  logout() { confirmBox('Are you sure you want to log out?', async () => { await api('POST', '/api/logout', {}); me = null; location.hash = 'login'; }, 'Log out'); },
   knew: () => editPackage(), kedit: id => editPackage(_pkgMap.get(id)),
   dnew: () => editDeparture(), dedit: id => editDeparture(_depMap.get(id)),
   async kdel(id) {

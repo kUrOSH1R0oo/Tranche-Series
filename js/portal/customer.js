@@ -2,7 +2,7 @@
 // #packages, #package/<id>, #book/<departure id>, #bookings, #passengers,
 // #invoice/<booking id>, #pay/<booking id>.  Backed by the /api endpoints.
 const actions = {
-  async logout() { await api('POST', '/api/logout', {}); me = null; location.hash = 'login'; },
+  logout() { confirmBox('Are you sure you want to log out?', async () => { await api('POST', '/api/logout', {}); me = null; location.hash = 'login'; }, 'Log out'); },
   cancel(id) { confirmBox('Cancel this booking?', async () => { await api('POST', `/api/bookings/${id}/cancel`, {}); }, 'Cancel booking'); }
 };
 const mine = async () => (await api('GET', '/api/bookings')).bookings || [];

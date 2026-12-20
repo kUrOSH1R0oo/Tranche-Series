@@ -625,3 +625,9 @@ body.portal td.act>.btn+.btn,body.portal td.act>.noprint>.btn+.btn{margin-left:.
 /* Login card: inner gold hairline */
 body.portal .gate-card{position:relative;box-shadow:var(--sh-3),0 0 0 .4rem rgba(255,255,255,.12)}
 body.portal .gate-card::before{content:"";position:absolute;inset:.45rem;border:1px solid rgba(228,180,90,.35);border-radius:calc(var(--r-l) - .3rem);pointer-events:none}
+
+/* Invoice: center the Quantity column under its label */
+@media (min-width:721px){
+  body.portal .invoice table th:nth-child(2),
+  body.portal .invoice table td:nth-child(2){text-align:center}
+}
