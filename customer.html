@@ -1,13 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seven Winds: Customer portal</title><link rel="icon" href="assets/icons/logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:ital@1&display=swap">
-<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/portal.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Seven Winds Travel &amp; Tours</title>
+<meta name="description" content="Sign in to Seven Winds Travel &amp; Tours to manage your tour bookings, passenger records, invoices and payments across the seven nations of Teyvat.">
+<link rel="icon" href="assets/icons/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/portal.css">
+<meta name="theme-color" content="#202050">
 </head>
 <body class="portal">
-<div id="shell"><nav class="top" id="nav" aria-label="Portal"></nav><main class="wrap" id="view"></main></div>
-<script src="js/data.js"></script><script src="js/portal/core.js"></script><script src="js/portal/customer.js"></script>
+<a class="skip-link" href="#view">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/icons/logo.png" alt=""><span class="brand-text"><span class="brand-name">Seven Winds</span><span class="brand-sub">Travel &amp; Tours</span><span class="brand-tag">Teyvat Travel Services</span></span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="portal-nav">Menu<span class="bars" aria-hidden="true"></span></button>
+  <nav class="nav" id="portal-nav" aria-label="Portal"></nav>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand"><img src="assets/icons/logo.png" alt=""><span>Seven Winds<span class="brand-sub">Travel &amp; Tours</span><span class="brand-tag">Teyvat Travel Services</span></span></div>
+      <p>A travel agency for considered journeys through Teyvat’s landscapes, cultures, and stories.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="nations/mondstadt.html">Mondstadt</a></li><li><a href="nations/liyue.html">Liyue</a></li><li><a href="nations/inazuma.html">Inazuma</a></li><li><a href="nations/sumeru.html">Sumeru</a></li><li><a href="nations/fontaine.html">Fontaine</a></li><li><a href="nations/natlan.html">Natlan</a></li><li><a href="nations/snezhnaya.html">Snezhnaya</a></li></ul></div>
+    <div>
+      <h4>Your account</h4>
+      <p>Your bookings, passenger records and invoices for tours across the seven nations.</p>
+      <a class="foot-mail" href="#dashboard">Go to your dashboard</a><br>
+      <a class="btn-outline" href="#packages">Tour packages</a>
+      <div class="foot-links"><a href="#bookings">My bookings</a><a href="index.html#faq">FAQ</a></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><p class="foot-note">© 2026 Seven Winds Travel &amp; Tours · Teyvat Travel Services. All rights reserved.</p><a href="#view" class="to-top">Back to top ↑</a></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/portal/core.js"></script>
+<script src="js/portal/customer.js"></script>
 </body>
 </html>

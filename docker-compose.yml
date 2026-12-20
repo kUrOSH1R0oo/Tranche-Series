@@ -4,7 +4,7 @@ services:
     image: seven-winds-tours
     container_name: seven-winds
     ports:
-      - "8080:8080"          # host 8080 -> container 8080
+      - "8000:8000"          # host 8000 -> container 8000
     environment:
       # REQUIRED in production: generate once with
       #   python -c "import secrets; print(secrets.token_hex(32))"
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c",
-             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/packages', timeout=5)"]
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/packages', timeout=5)"]
       interval: 30s
       timeout: 10s
       retries: 3

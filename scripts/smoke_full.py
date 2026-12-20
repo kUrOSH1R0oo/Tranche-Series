@@ -15,7 +15,7 @@ DIRECTOR_EMAIL = os.environ.get("SMOKE_DIRECTOR_EMAIL", "director@sevenwinds.tra
 DIRECTOR_PASSWORD = os.environ.get("SMOKE_DIRECTOR_PASSWORD", "director123")
 
 BASE = os.environ.get("SMOKE_BASE", "http://127.0.0.1:5000")
-DB = "instance/sw_tours.db"  # resolved from the project root (run from there)
+DB = os.environ.get("SMOKE_DB", "instance/sw_tours.db")  # run from the project root
 
 PASS = []
 FAIL = []

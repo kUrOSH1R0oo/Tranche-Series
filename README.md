@@ -3,11 +3,9 @@
 A tour-booking site for the seven nations of Teyvat. The public pages
 (`index.html`, `nations/*.html`) are static HTML/CSS/vanilla JS. The customer
 and director portals (`customer.html`, `director.html`) are hash-routed
-single-page apps backed by a **Flask + SQLite** backend.
-
-The frontend is unchanged in design: the same routes, search, filters and
-sorting still work. Only the data layer was swapped from `localStorage` mock
-data to real API calls with persistence and authentication.
+single-page apps backed by a **Flask + SQLite** backend. Sign-in, registration
+and the account pages use the public site's design system (Playfair Display +
+Plus Jakarta Sans, navy and gold, pill buttons).
 
 ## Stack
 
@@ -38,7 +36,7 @@ sw_tours/                   Backend package
     dashboard.py            director totals
 tests/                      pytest: access control, slots, pricing, expiry, payments
 scripts/                    live-server smoke suites (smoke_full, qa_deep) + in-process smokes
-css/ js/ assets/ nations/   Existing static frontend (unchanged design)
+css/ js/ assets/ nations/   Static frontend (portal.css = portal design system)
 index.html customer.html director.html   Page entry points
 requirements.txt .env.example .gitignore
 Dockerfile docker-compose.yml docker-entrypoint.sh .dockerignore
@@ -60,11 +58,11 @@ cp .env.example .env
 #   python3 -c "import secrets; print(secrets.token_hex(32))"
 
 # 3. Create the database schema and seed it with demo data.
-python3 -m sw_tours.manage seed --reset
+python -m sw_tours.manage seed --reset
 #    -> prints the demo customer login (traveler@example.com / traveler123)
 
 # 4. Create the Director account (prompts for a password; nothing is hardcoded).
-python3 -m sw_tours.manage create-director --name "Your Name" --email you@sevenwinds.test --phone +639180000001
+python -m sw_tours.manage create-director --name "Your Name" --email you@sevenwinds.test --phone +639180000001
 ```
 
 ### Windows (PowerShell)
@@ -118,8 +116,10 @@ Then open:
 - `http://127.0.0.1:5000/customer.html` — customer portal (sign in / register)
 - `http://127.0.0.1:5000/director.html` — director portal (director login only)
 
-For production, run behind a WSGI server (e.g. `gunicorn 'sw_tours.app:create_app()'`)
-over HTTPS, and set `SW_COOKIE_SECURE=1` and `SW_DEBUG=0` in `.env`.
+For production, use the Docker setup below (gunicorn, port 8000, persistent
+database volume); if you run bare-metal instead, put gunicorn
+`sw_tours.app:create_app()` behind HTTPS and set `SW_COOKIE_SECURE=1` and
+`SW_DEBUG=0` in `.env`.
 
 ## Testing locally before deploying
 
@@ -163,15 +163,15 @@ use on the VPS.
 
    ```bash
    docker compose up -d --build
-   docker compose logs -f web        # wait for: Listening at: http://0.0.0.0:8080
+   docker compose logs -f web        # wait for: Listening at: http://0.0.0.0:8000
    ```
 
 3. Open in a browser:
 
-   - `http://localhost:8080/` — public site
-   - `http://localhost:8080/customer.html` — customer portal
+   - `http://localhost:8000/` — public site
+   - `http://localhost:8000/customer.html` — customer portal
      (demo customer: `traveler@example.com` / `traveler123`)
-   - `http://localhost:8080/director.html` — director portal
+   - `http://localhost:8000/director.html` — director portal
      (sign in with the `SW_DIRECTOR_EMAIL` / `SW_DIRECTOR_PASSWORD` from the `.env`)
 
 4. Useful commands while testing:
@@ -191,12 +191,12 @@ Note: the `.env` file for Compose only feeds the container the variables the
 compose file references (secret key, director bootstrap). Development settings
 like `SW_DEBUG` do not apply inside the container.
 
-## Hosting on a VPS with Docker (port 8080)
+## Hosting on a VPS with Docker (port 8000)
 
 The repo ships a `Dockerfile`, a `docker-compose.yml` and a `docker-entrypoint.sh`.
 On first start the container creates the schema, seeds the demo data (safe on an
 existing volume — rows already present are skipped), creates the Director account
-from environment variables, and serves with gunicorn on `0.0.0.0:8080`.
+from environment variables, and serves with gunicorn on `0.0.0.0:8000`.
 
 ```bash
 # 1. Copy the project folder to your VPS and cd into it.
@@ -210,7 +210,7 @@ export SW_DIRECTOR_PASSWORD='choose-a-strong-password'
 # export SW_DIRECTOR_EMAIL='you@yourdomain.com'
 # export SW_DIRECTOR_PHONE='+639180000001'
 
-# 3. Build and run (detached). The site is now on http://YOUR-VPS-IP:8080
+# 3. Build and run (detached). The site is now on http://YOUR-VPS-IP:8000
 docker compose up -d --build
 
 # 4. Watch it come up (healthcheck hits /api/packages every 30 s).
@@ -224,13 +224,13 @@ docker compose down -v        # WARNING: deletes the SQLite database volume
 
 Notes:
 
-- **Port**: host port 8080 → container port 8080. Change the left side in
-  `docker-compose.yml` (`"80:8080"`) to serve on port 80.
+- **Port**: host port 8000 → container port 8000. Change the left side in
+  `docker-compose.yml` (`"80:8000"`) to serve on port 80.
 - **Database**: SQLite lives in the `sw_tours_data` volume at `/app/instance`,
   so bookings survive restarts and rebuilds.
 - **Secret key**: sessions are invalidated if `SW_SECRET_KEY` changes, so set
   it once (e.g. in a `.env` file next to `docker-compose.yml`) and keep it.
-- **HTTPS**: the container serves plain HTTP on 8080. Put nginx/Caddy (or a
+- **HTTPS**: the container serves plain HTTP on 8000. Put nginx/Caddy (or a
   cloud load balancer) in front for TLS, then set `SW_COOKIE_SECURE: "1"` in
   the compose environment so session cookies are only sent over HTTPS.
 - **Tuning**: `WEB_WORKERS` (default 2) and `WEB_THREADS` (default 4) control
@@ -238,9 +238,13 @@ Notes:
 - **Demo data**: to start with an empty catalog instead of the demo packages,
   remove the `python -m sw_tours.manage seed` line from `docker-entrypoint.sh`.
 
-## Running the tests
+## QA guide — how to set up and what to test
 
-### Unit tests (no server needed)
+Three layers of QA ship with the project; run them in this order after any
+change. Everything below assumes you finished "First-time setup" (venv,
+`.env`, seed, director account) or "Option B — Docker locally".
+
+### Layer 1 — automated unit tests (no server)
 
 ```bash
 # macOS / Linux
@@ -260,7 +264,7 @@ price, revenue counts paid non-cancelled), expiry (sweep cancels overdue
 unpaid Pending bookings and returns slots), and payments (owner-only,
 idempotent, success marks Paid but status stays Pending, director history).
 
-### End-to-end suites (server running)
+### Layer 2 — automated end-to-end suites (server running)
 
 Start the app (`python app.py`) with a seeded database and the demo director
 account (see "Demo accounts" below), then from the project root:
@@ -273,20 +277,61 @@ python scripts/qa_deep.py        # 99 checks — adversarial/edge cases (run aft
 Expected: `40 passed, 0 failed` and `99 passed, 0 failed`. Both suites use the
 demo director login by default (`director@sevenwinds.travel` / `director123`);
 if your director account differs, export `SMOKE_DIRECTOR_EMAIL` and
-`SMOKE_DIRECTOR_PASSWORD` first. `qa_deep.py` leaves a test package behind
-that changes the public package count, so run it after `smoke_full.py` (or
-reset first with `python -m sw_tours.manage seed --reset`). The other three
-scripts (`smoke_api.py`, `smoke_auth.py`, `smoke_expiry_race.py`) are older
-in-process smokes that run against the default database without a server.
+`SMOKE_DIRECTOR_PASSWORD` first. `smoke_full.py` reads the SQLite file
+directly (to backdate deadlines and read slot counts), so on a non-default
+database path also export `SMOKE_DB=path/to/sw_tours.db`. `qa_deep.py` leaves
+a test package behind that changes the public package count, so run it after
+`smoke_full.py` (or reset first with `python -m sw_tours.manage seed --reset`).
+The other three scripts (`smoke_api.py`, `smoke_auth.py`,
+`smoke_expiry_race.py`) are older in-process smokes that run against the
+default database without a server.
 
-## Test the essentials by hand (traveler + director)
+Both suites also pass against the Docker deployment itself: point them at the
+container (`SMOKE_BASE=http://127.0.0.1:8000`) — but note `smoke_full.py`'s
+direct DB reads then need the file from the volume (see "QA against the
+running container" below).
+
+#### QA against the running container
+
+To verify the actual deployment rather than the dev server:
+
+```bash
+# From the VPS, while the stack is up (host port 8000):
+SMOKE_BASE=http://127.0.0.1:8000 \
+SMOKE_DIRECTOR_EMAIL=director@sevenwinds.local \
+SMOKE_DIRECTOR_PASSWORD=the-password-from-your-.env \
+python scripts/qa_deep.py        # 99 checks, HTTP only — no DB file access
+```
+
+`qa_deep.py` needs only HTTP, so it runs against the container as-is. For
+`smoke_full.py`, copy the database out of the volume first so its two direct
+SQLite reads work (`docker compose cp` also works if your Docker version has
+it):
+
+```bash
+docker run --rm -v sw_tours_data:/db -v $PWD:/out alpine \
+    cp /db/sw_tours.db /out/container-db-copy.db
+SMOKE_BASE=http://127.0.0.1:8000 \
+SMOKE_DB=container-db-copy.db \
+SMOKE_DIRECTOR_EMAIL=director@sevenwinds.local \
+SMOKE_DIRECTOR_PASSWORD=the-password-from-your-.env \
+python scripts/smoke_full.py
+```
+
+The suite's direct DB reads and its one deadline backdate all hit the
+**copy**, never the live database file, so the running stack is unaffected.
+For a fully isolated container test, run a second throwaway stack on another
+port with its own volume: `docker compose -p qa up -d --build` after editing
+the port mapping, test it, then `docker compose -p qa down -v`.
+
+### Layer 3 — manual test-by-hand checklists
 
 Use two browser windows: a normal window for the traveler and a private/
 incognito window for the director — both portals share one session cookie per
 browser, so one window is one logged-in user. Sign in as
 `traveler@example.com` / `traveler123` in the first and as your director
 account in the second. Port: `http://127.0.0.1:5000` (plain Python) or
-`http://localhost:8080` (Docker).
+`http://localhost:8000` (Docker).
 
 ### Traveler checklist — `customer.html`
 

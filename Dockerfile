@@ -1,4 +1,4 @@
-# Seven Winds Travel & Tours -- production image (gunicorn on port 8080).
+# Seven Winds Travel & Tours -- production image (gunicorn on port 8000).
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -29,7 +29,7 @@ RUN useradd --create-home --uid 1000 seven \
     && chown -R seven:seven /app
 USER seven
 
-EXPOSE 8080
+EXPOSE 8000
 
 # Init schema + demo data (idempotent), create the director from env vars if
 # provided, then serve with gunicorn.
